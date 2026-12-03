@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Job Description Expander",
+  "version": "1.0.0",
+  "description": "Automatically clicks the expand button on LinkedIn job pages.",
+  "icons": {
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "64": "icons/icon64.png",
+    "72": "icons/icon72.png",
+    "96": "icons/icon96.png",
+    "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{b6c6353b-fe38-4e76-9faa-21713c855628}"
+    }
+  },
+  "permissions": ["storage", "scripting"],
+  "host_permissions": ["https://www.linkedin.com/*"],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_title": "LinkedIn Job Description Expander",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "32": "icons/icon32.png",
+      "64": "icons/icon64.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.linkedin.com/jobs/view/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
